@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="darkreader-lock" />
+  <title>SOP-to-Flowchart Transpiler — NLP Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="5" rx="1.5"></rect>
+            <polygon points="12 11 17 14 12 17 7 14 12 11"></polygon>
+            <rect x="14" y="18" width="7" height="4" rx="2"></rect>
+            <path d="M6.5 8v2.5h5.5V11"></path>
+            <path d="M17 14h2.5v4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>SOP-to-Flowchart Transpiler</h1>
+            <span class="version-pill">NLP Agent v1.0</span>
+          </div>
+          <p class="brand-subtitle">
+            Konversi Teks SOP Bahasa Indonesia &rarr; Klasifikasi NLP &rarr; Flowchart IR &rarr; Diagram Mermaid Interaktif
+          </p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="health-group" id="healthGroup">
+          <span class="status-pill status-loading" id="nlpStatusPill" title="Status NLP Classification Engine">
+            <span class="dot"></span>
+            <span id="nlpStatusText">NLP: Memeriksa...</span>
+          </span>
+          <span class="status-pill status-loading" id="ollamaStatusPill" title="Status Layanan Ollama Llama 3.1">
+            <span class="dot"></span>
+            <span id="ollamaStatusText">Ollama: Memeriksa...</span>
+          </span>
+          <button type="button" class="icon-btn" id="refreshHealthBtn" title="Periksa ulang status sistem" aria-label="Periksa ulang status sistem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+          </button>
+        </div>
+        <a href="/docs" target="_blank" rel="noopener" class="docs-link">API Docs &nearr;</a>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="workspace">
+      <!-- Left Pane: Input & Pipeline Config -->
+      <section class="panel input-panel" aria-label="Editor Teks SOP">
+        <div class="panel-header">
+          <div>
+            <h2>1. Input Teks SOP</h2>
+            <p class="panel-hint">Masukkan prosedur kerja dalam Bahasa Indonesia atau pilih contoh preset.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearInputBtn">Bersihkan</button>
+        </div>
+
+        <div class="panel-body">
+          <!-- Preset Examples -->
+          <div class="form-group">
+            <label for="presetSelect">Contoh Preset SOP</label>
+            <div class="preset-row">
+              <select id="presetSelect" class="select-input">
+                <option value="">— Pilih contoh SOP Bahasa Indonesia —</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" id="loadPresetBtn">Muat</button>
+            </div>
+            <p class="field-caption" id="presetDescription"></p>
+          </div>
+
+          <!-- Flowchart Title -->
+          <div class="form-group">
+            <label for="sopTitleInput">Judul Flowchart <span class="optional">(opsional)</span></label>
+            <input
+              type="text"
+              id="sopTitleInput"
+              class="text-input"
+              placeholder="Contoh: SOP Kalibrasi Timbangan Digital"
+            />
+          </div>
+
+          <!-- SOP Textarea -->
+          <div class="form-group flex-grow">
+            <div class="label-row">
+              <label for="sopTextInput">Teks Standard Operating Procedure (SOP)</label>
+              <span class="char-counter" id="charCounter">0 karakter</span>
+            </div>
+            <textarea
+              id="sopTextInput"
+              class="sop-textarea"
+              placeholder="Contoh:&#10;1. Nyalakan timbangan digital.&#10;2. Periksa apakah angka menunjukkan nol.&#10;3. Jika tidak, lakukan kalibrasi.&#10;4. Jika ya, letakkan wadah dan masukkan serbuk sesuai berat."
+              spellcheck="false"
+            ></textarea>
+          </div>
+
+          <!-- Pipeline Controls -->
+          <div class="config-card">
+            <div class="config-grid">
+              <div class="form-group compact">
+                <label for="directionSelect">Arah Diagram</label>
+                <select id="directionSelect" class="select-input">
+                  <option value="TD" selected>Vertikal (Top-Down / TD)</option>
+                  <option value="LR">Horizontal (Left-Right / LR)</option>
+                </select>
+              </div>
+
+              <div class="form-group compact">
+                <label for="pipelineModeSelect">Mode Pipeline</label>
+                <select id="pipelineModeSelect" class="select-input">
+                  <option value="hybrid_fallback" selected>Hybrid NLP + LLM (Auto-Fallback)</option>
+                  <option value="hybrid_strict">Hybrid NLP + LLM (Strict Ollama)</option>
+                  <option value="logical_only">Deterministik (NLP + Logical Parser)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" id="transpileBtn">
+              <span class="btn-spinner" id="transpileSpinner" hidden></span>
+              <span id="transpileBtnLabel">Konversi ke Flowchart</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="classifyOnlyBtn" title="Jalankan tahap klasifikasi NLP 3 kelas saja">
+              Analisis NLP Saja
+            </button>
+          </div>
+
+          <!-- Alert Box -->
+          <div class="alert-box" id="alertBox" hidden role="alert">
+            <div class="alert-header">
+              <strong id="alertTitle">Pemberitahuan</strong>
+              <span class="alert-code" id="alertCode"></span>
+            </div>
+            <p id="alertMessage"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Pane: Output & Interactive Viewer -->
+      <section class="panel output-panel" aria-label="Hasil Transpilasi & Visualisasi">
+        <div class="output-toolbar">
+          <div class="tab-bar" role="tablist">
+            <button type="button" class="tab-btn active" role="tab" data-tab="visual" aria-selected="true">
+              Flowchart Visual
+            </button>
+            <button type="button" class="tab-btn" role="tab" data-tab="nlp" aria-selected="false">
+              Inspeksi NLP <span class="tab-badge" id="nlpCountBadge">0</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" data-tab="mermaid" aria-selected="false">
+              Editor Mermaid
+            </button>
+            <button type="button" class="tab-btn" role="tab" data-tab="ir" aria-selected="false">
+              IR JSON
+            </button>
+            <button type="button" class="tab-btn" role="tab" data-tab="datasets" aria-selected="false">
+              Dataset HF <span class="tab-badge" id="datasetCountBadge">HF</span>
+            </button>
+          </div>
+
+          <div class="export-bar">
+            <button type="button" class="btn btn-ghost btn-sm" id="copyMermaidBtn" disabled title="Salin kode Mermaid ke clipboard">
+              Salin .mmd
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="exportMmdBtn" disabled>
+              .MMD
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="exportJsonBtn" disabled>
+              .JSON
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="exportSvgBtn" disabled>
+              SVG
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="exportPngBtn" disabled>
+              PNG
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Visual Flowchart -->
+        <div class="tab-content active" id="tab-visual" role="tabpanel">
+          <div class="canvas-controls">
+            <div class="canvas-meta" id="canvasMeta">
+              <span class="meta-chip" id="modeBadge">Siap memproses</span>
+              <span class="meta-chip" id="graphStatsBadge" hidden>0 node &bull; 0 edge</span>
+              <span class="meta-chip chip-ok" id="validBadge" hidden>Tervalidasi &check;</span>
+            </div>
+            <div class="zoom-controls">
+              <select id="diagramThemeSelect" class="theme-select" title="Pilih tema visual diagram">
+                <option value="visio" selected>Tema: Visio Blue (Presentasi)</option>
+                <option value="corporate">Tema: Corporate Multi-Warna</option>
+                <option value="dark">Tema: Executive Dark</option>
+                <option value="academic">Tema: Akademik Klasik</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-xs" id="toggleDirBtn" title="Ubah cepat orientasi Vertikal (TD) / Horizontal (LR)">Arah: TD</button>
+              <button type="button" class="icon-btn" id="zoomOutBtn" title="Perkecil (Zoom Out)">&minus;</button>
+              <span class="zoom-label" id="zoomLabel">100%</span>
+              <button type="button" class="icon-btn" id="zoomInBtn" title="Perbesar (Zoom In)">+</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="zoomResetBtn" title="Paskan diagram ke layar">Fit</button>
+            </div>
+          </div>
+
+          <div class="diagram-viewport" id="diagramViewport">
+            <div class="empty-state" id="emptyState">
+              <div class="empty-illustration" aria-hidden="true">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <rect x="7" y="2.5" width="10" height="4" rx="2"></rect>
+                  <polygon points="12 9 18 12.5 12 16 6 12.5 12 9"></polygon>
+                  <rect x="2" y="18.5" width="7" height="3.5" rx="1"></rect>
+                  <rect x="15" y="18.5" width="7" height="3.5" rx="1"></rect>
+                  <path d="M12 6.5V9M6 12.5H5.5v6M18 12.5h.5v6"></path>
+                </svg>
+              </div>
+              <h3>Belum Ada Flowchart</h3>
+              <p>Pilih salah satu <strong>Contoh Preset SOP</strong> di sebelah kiri atau tulis SOP Bahasa Indonesia Anda, lalu klik <strong>Konversi ke Flowchart</strong>.</p>
+            </div>
+            <div class="diagram-stage" id="diagramStage" hidden></div>
+            <div class="diagram-legend" id="diagramLegend" hidden aria-label="Legenda Simbol Flowchart">
+              <span class="legend-item"><i class="legend-dot dot-start"></i> Mulai</span>
+              <span class="legend-item"><i class="legend-rect"></i> Proses</span>
+              <span class="legend-item"><i class="legend-diamond"></i> Keputusan</span>
+              <span class="legend-item"><i class="legend-dot dot-end"></i> Selesai</span>
+            </div>
+          </div>
+
+          <!-- Info Notes & Warnings Strip -->
+          <div class="info-notes-bar" id="infoNotesBar" hidden>
+            <div class="info-notes-title">Catatan Informasi SOP (Non-Prosedural)</div>
+            <ul id="infoNotesList"></ul>
+          </div>
+        </div>
+
+        <!-- Tab 2: NLP Inspector -->
+        <div class="tab-content" id="tab-nlp" role="tabpanel">
+          <div class="inspector-summary" id="nlpSummary">
+            <div class="summary-card card-tindakan">
+              <span class="summary-label">Tindakan</span>
+              <strong id="countTindakan">0</strong>
+            </div>
+            <div class="summary-card card-kondisi">
+              <span class="summary-label">Kondisi</span>
+              <strong id="countKondisi">0</strong>
+            </div>
+            <div class="summary-card card-informasi">
+              <span class="summary-label">Informasi</span>
+              <strong id="countInformasi">0</strong>
+            </div>
+            <div class="summary-card card-model">
+              <span class="summary-label">Model NLP Aktif</span>
+              <strong id="activeNlpModelLabel">-</strong>
+            </div>
+          </div>
+
+          <div class="nlp-table-wrap">
+            <table class="nlp-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Kalimat SOP Asli</th>
+                  <th>Hasil Preprocessing (Sastrawi)</th>
+                  <th>Label NLP</th>
+                  <th>Confidence</th>
+                </tr>
+              </thead>
+              <tbody id="nlpTableBody">
+                <tr>
+                  <td colspan="5" class="table-empty">Jalankan konversi atau analisis NLP untuk melihat rincian klasifikasi per kalimat.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Live Mermaid Editor -->
+        <div class="tab-content" id="tab-mermaid" role="tabpanel">
+          <div class="editor-bar">
+            <div class="editor-status" id="mermaidEditorStatus">Edit kode Mermaid secara langsung lalu validasi &amp; render ulang.</div>
+            <div class="editor-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="validateMermaidBtn">Validasi Sintaks</button>
+              <button type="button" class="btn btn-primary btn-sm" id="applyMermaidBtn">Terapkan &amp; Render</button>
+            </div>
+          </div>
+          <textarea
+            id="mermaidCodeEditor"
+            class="code-editor"
+            spellcheck="false"
+            placeholder="flowchart TD&#10;    START([&quot;Mulai&quot;])&#10;    END([&quot;Selesai&quot;])&#10;    START --> END"
+          ></textarea>
+          <div class="editor-feedback" id="mermaidFeedback" hidden></div>
+        </div>
+
+        <!-- Tab 4: IR JSON Editor -->
+        <div class="tab-content" id="tab-ir" role="tabpanel">
+          <div class="editor-bar">
+            <div class="editor-status">Intermediate Representation (FlowchartIR JSON) — ubah node/edge tanpa memanggil ulang LLM.</div>
+            <div class="editor-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="renderFromIrBtn">Validasi &amp; Render dari IR</button>
+            </div>
+          </div>
+          <textarea
+            id="irJsonEditor"
+            class="code-editor"
+            spellcheck="false"
+            placeholder="{ }"
+          ></textarea>
+          <div class="editor-feedback" id="irFeedback" hidden></div>
+        </div>
+
+        <!-- Tab 5: Genuine Hugging Face Dataset Explorer -->
+        <div class="tab-content" id="tab-datasets" role="tabpanel">
+          <div class="dataset-overview-grid" id="datasetCardsGrid">
+            <div class="dataset-card">Memuat metadata dataset Hugging Face...</div>
+          </div>
+
+          <div class="editor-bar">
+            <div class="dataset-filter-row">
+              <select id="datasetSourceSelect" class="select-input select-sm">
+                <option value="prosedur_akademik" selected>Hugging Face: Prosedur Akademik ID (178 asli)</option>
+                <option value="wikilingua_id">Hugging Face: WikiLingua Indonesia / WikiHow (300/16.308)</option>
+                <option value="sop_mermaid">Benchmark Lokal: Gold SOP -> Mermaid (25)</option>
+              </select>
+              <input
+                type="text"
+                id="datasetSearchInput"
+                class="text-input input-sm"
+                placeholder="Cari topik SOP (mis. surat, cuti, KRS, pembayaran)..."
+              />
+              <button type="button" class="btn btn-secondary btn-sm" id="datasetSearchBtn">Cari</button>
+            </div>
+            <div class="editor-status" id="datasetBrowseStatus">Memuat sampel asli...</div>
+          </div>
+
+          <div class="dataset-list-wrap" id="datasetSamplesList">
+            <p class="table-empty">Memuat data asli dari Hugging Face...</p>
+          </div>
+        </div>
+
+        <!-- Bottom Pipeline Telemetry -->
+        <footer class="telemetry-bar" id="telemetryBar">
+          <div class="telemetry-items" id="telemetryItems">
+            <span>Pipeline siap. Pilih preset atau masukkan teks SOP.</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>

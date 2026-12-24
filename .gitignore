@@ -1,0 +1,34 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+.env.local
+
+# Models (large binary weights ignored by default; keep README/metadata)
+models/indobert_sop/*.bin
+models/indobert_sop/*.safetensors
+models/indobert_sop/*.pt
+models/lstm_word_emb/*.h5
+models/lstm_word_emb/*.keras
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS / IDE / Office temp files
+.DS_Store
+Thumbs.db
+~$*
+.vscode/
+.idea/

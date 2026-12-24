@@ -1,0 +1,45 @@
+input,reference,prediction,exact_match,valid_mermaid
+"Buka aplikasi. Masukkan nama pengguna dan kata sandi. Periksa kredensial. Jika kredensial benar, tampilkan halaman utama. Jika salah, tampilkan pesan kesalahan dan minta pengguna memasukkan ulang kredensial.","flowchart TD
+A([Mulai]) --> B[Buka aplikasi]
+B --> C[Masukkan nama pengguna dan kata sandi]
+C --> D[Periksa kredensial]
+D --> E{Kredensial benar?}
+E -->|Ya| F[Tampilkan halaman utama]
+E -->|Tidak| G[Tampilkan pesan kesalahan]
+G --> C
+F --> H([Selesai])",<extra_id_0> --> --> C[Selesai] --> D -->[ --> B --> G --> H --> F -->|[ C --> A[Periksa]| --> E[[ D[||][ G[ B[] D([[ F[]) -->] B([P[} --> Tidak] F([S -->P([K -->}[ H[{ -->{[ A],False,False
+"Masukkan nomor pesanan. Cari data pesanan. Jika pesanan ditemukan, tampilkan detail pesanan. Jika tidak ditemukan, tampilkan pemberitahuan dan minta pengguna memeriksa nomor pesanan.","flowchart TD
+A([Mulai]) --> B[Masukkan nomor pesanan]
+B --> C[Cari data pesanan]
+C --> D{Pesanan ditemukan?}
+D -->|Ya| E[Tampilkan detail pesanan]
+D -->|Tidak| F[Tampilkan pemberitahuan]
+F --> B
+E --> G([Selesai])",<extra_id_0> --> C --> -->[ --> B([Periksa]) --> D -->|[|,False,False
+"Nyalakan timbangan digital. Periksa apakah angka menunjukkan nol. Jika tidak, lakukan kalibrasi. Jika ya, letakkan wadah. Masukkan serbuk sesuai berat yang ditentukan. Periksa berat serbuk. Jika sesuai, proses selesai. Jika tidak, lakukan penyesuaian dan periksa kembali.","flowchart TD
+A([Mulai]) --> B[Nyalakan timbangan digital]
+B --> C{Angka menunjukkan nol?}
+C -->|Tidak| D[Lakukan kalibrasi]
+D --> C
+C -->|Ya| E[Letakkan wadah]
+E --> F[Masukkan serbuk sesuai berat]
+F --> G[Periksa berat serbuk]
+G --> H{Berat sesuai?}
+H -->|Ya| I([Selesai])
+H -->|Tidak| J[Lakukan penyesuaian]
+J --> G",<extra_id_0> --> B --> C --> -->[Periksa B[Selesai]) --> D[ C[ -->| B([S -->P[| --> H --> G -->S[[ D --> F --> E -->][])[ B] --> Periksa] B| C([P --> A[K --> Tidak||]| D|[ H[ G[] D] C|S([|])| H| G]] H]P([[ ]]) D([ C]) B{[ F[La -->}[ E[T -->K[Si -->La[ A -->? -->{ Belesaikan]),False,False
+"Siapkan dokumen laporan. Periksa isi laporan. Jika laporan sudah benar, kirim kepada atasan. Jika belum benar, lakukan revisi dan periksa kembali.","flowchart TD
+A([Mulai]) --> B[Siapkan dokumen laporan]
+B --> C[Periksa isi laporan]
+C --> D{Laporan benar?}
+D -->|Tidak| E[Lakukan revisi]
+E --> C
+D -->|Ya| F[Kirim kepada atasan]
+F --> G([Selesai])",<extra_id_0> --> D --> --> C -->[S --> B[[Periksa] --> H --> A[ C[ D[ --> F --> G -->|[ B([Selesai]) -->][] B -->([[])[ H[|],False,False
+"Periksa suhu ruangan. Jika suhu berada dalam rentang yang ditentukan, catat suhu. Jika suhu di luar rentang, aktifkan pengatur suhu dan periksa kembali. Setelah suhu sesuai, catat suhu dan akhiri proses.","flowchart TD
+A([Mulai]) --> B[Periksa suhu ruangan]
+B --> C{Suhu dalam rentang?}
+C -->|Tidak| D[Aktifkan pengatur suhu]
+D --> B
+C -->|Ya| E[Catat suhu]
+E --> F([Selesai])",<extra_id_0> --> C -->Periksa|,False,False

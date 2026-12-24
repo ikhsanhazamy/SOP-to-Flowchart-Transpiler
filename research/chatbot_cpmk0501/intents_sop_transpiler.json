@@ -1,0 +1,334 @@
+{
+  "intents": [
+    {
+      "tag": "salam",
+      "patterns": [
+        "halo",
+        "hai",
+        "halo bot",
+        "hai bot",
+        "halo asisten",
+        "hai asisten",
+        "selamat pagi",
+        "selamat siang",
+        "selamat sore",
+        "selamat malam",
+        "assalamualaikum",
+        "salam kenal",
+        "permisi kak",
+        "permisi bot",
+        "apa kabar",
+        "halo apa kabar",
+        "hai selamat pagi",
+        "selamat pagi asisten",
+        "hei bot",
+        "halo min"
+      ],
+      "responses": [
+        "Halo! Saya asisten AI untuk SOP-to-Flowchart Transpiler. Ada yang bisa saya bantu terkait konversi SOP ke flowchart?",
+        "Hai! Selamat datang di asisten SOP-to-Flowchart Transpiler. Anda bisa bertanya tentang cara pakai, format SOP, label NLP, Mermaid.js, atau troubleshooting.",
+        "Halo! Silakan ajukan pertanyaan Anda seputar pengolahan teks SOP Indonesia menjadi diagram flowchart."
+      ]
+    },
+    {
+      "tag": "tentang_agen",
+      "patterns": [
+        "apa itu sop to flowchart transpiler",
+        "jelaskan tentang aplikasi sop transpiler",
+        "aplikasi ini gunanya untuk apa",
+        "fungsi utama agen nlp ini apa",
+        "apa tujuan dari proyek transpiler ini",
+        "kenapa aplikasi transpiler ini dibuat",
+        "fitur utama aplikasi ini apa saja",
+        "ceritakan tentang sistem ini",
+        "apa kelebihan aplikasi transpiler sop",
+        "manfaat menggunakan aplikasi ini",
+        "siapa pengguna target aplikasi ini",
+        "proyek ini membahas tentang apa",
+        "jelaskan deskripsi aplikasi ini",
+        "apa definisi sop to flowchart transpiler",
+        "tugas utama agen cerdas ini apa",
+        "keunggulan sistem transpiler ini apa",
+        "ringkasan fitur aplikasi transpiler",
+        "perkenalan aplikasi sop to flowchart",
+        "aplikasi ini menyelesaikan masalah apa",
+        "apa kegunaan utama platform ini"
+      ],
+      "responses": [
+        "SOP-to-Flowchart Transpiler adalah aplikasi web AI yang mengonversi teks Standard Operating Procedure (SOP) berbahasa Indonesia menjadi flowchart Mermaid.js interaktif secara otomatis.",
+        "Sistem ini dirancang untuk mempermudah visualisasi prosedur tertulis menjadi diagram alur terstruktur sekaligus mendukung evaluasi riset NLP universitas.",
+        "Keunggulan utama aplikasi ini adalah pemisahan klasifikasi NLP 3 kelas, Logical Parser, penyusunan JSON terstruktur oleh LLM Llama 3.1, serta validasi graf otomatis agar diagram selalu andal."
+      ]
+    },
+    {
+      "tag": "cara_menggunakan",
+      "patterns": [
+        "bagaimana cara menggunakan aplikasi ini",
+        "cara pakai aplikasi gimana",
+        "langkah langkah membuat flowchart",
+        "tutorial penggunaan sistem ini",
+        "mulai dari mana kalau mau pakai",
+        "panduan menjalankan transpiler",
+        "tahapan proses pemakaian aplikasi",
+        "alur kerja pengguna di web ini bagaimana",
+        "bagaimana cara ubah teks jadi diagram",
+        "cara mengoperasikan aplikasi ini",
+        "step by step memakai transpiler",
+        "gimana cara klik tombol generate flowchart",
+        "cara kerja antarmuka editor aplikasi",
+        "prosedur pemakaian web transpiler",
+        "petunjuk singkat menggunakan sistem",
+        "bagaimana cara memulai konversi",
+        "langkah awal memakai web ini",
+        "instruksi penggunaan transpiler",
+        "bagaimana cara upload teks ke editor",
+        "cara memakai fitur transpile di web"
+      ],
+      "responses": [
+        "Langkah penggunaan: (1) Masukkan teks SOP bahasa Indonesia ke editor, (2) Klik tombol Transpile, (3) Tinjau hasil klasifikasi NLP dan visualisasi flowchart Mermaid, lalu (4) Sunting atau ekspor diagram.",
+        "Anda cukup menempelkan prosedur tertulis ke panel input, lalu sistem otomatis menjalankan segmentasi kalimat, klasifikasi NLP, parsing logika, dan render flowchart interaktif.",
+        "Panduan cepat: buka web aplikasi → tempel teks prosedur di editor → klik Transpile → periksa validasi graf → ekspor ke SVG, PNG, MMD, atau JSON."
+      ]
+    },
+    {
+      "tag": "format_dan_contoh_sop",
+      "patterns": [
+        "berikan contoh teks sop bahasa indonesia",
+        "kasih contoh sop yang benar",
+        "contoh input prosedur untuk dites",
+        "minta sampel teks sop dengan percabangan",
+        "bagaimana format penulisan sop yang rapi",
+        "tips menulis teks sop agar akurat",
+        "aturan penulisan kalimat sop",
+        "apakah teks sop harus pakai nomor urut",
+        "boleh pakai bullet point atau paragraf untuk sop",
+        "struktur penulisan sop yang disarankan",
+        "contoh sop laboratorium farmasi",
+        "contoh sop pelayanan administrasi",
+        "contoh teks prosedur yang ada jika dan apabila",
+        "bagaimana cara menulis langkah berulang di sop",
+        "tunjukkan contoh sop sederhana",
+        "format teks sop seperti apa yang optimal",
+        "pedoman menulis prosedur operasional standar",
+        "contoh kalimat prosedur operasional lengkap",
+        "cara menyusun daftar langkah sop yang baik",
+        "sampel dokumen sop siap uji coba"
+      ],
+      "responses": [
+        "Format SOP disarankan: tulis satu langkah per kalimat (paragraf, nomor 1-2-3, atau bullet), gunakan kata kerja perintah, dan tulis percabangan secara eksplisit ('Jika ..., ... Jika tidak, ...').\n\nContoh SOP:\n1. Nyalakan timbangan digital.\n2. Periksa apakah angka menunjukkan nol.\n3. Jika tidak, lakukan kalibrasi dan periksa kembali.\n4. Jika ya, letakkan wadah dan timbang bahan.\n5. Akhiri proses.",
+        "Contoh SOP Administrasi:\nTerima formulir permohonan. Periksa kelengkapan berkas. Jika berkas belum lengkap, kembalikan kepada pemohon dan periksa kembali. Jika berkas lengkap, verifikasi identitas lalu catat permohonan.",
+        "Tips penulisan SOP: hindari kalimat ambigu, nyatakan cabang positif dan negatif secara jelas, serta tulis kata 'periksa kembali' atau 'ulangi' jika ada proses berulang."
+      ]
+    },
+    {
+      "tag": "label_tindakan",
+      "patterns": [
+        "apa itu label tindakan",
+        "jelaskan kategori tindakan",
+        "pengertian kelas tindakan pada nlp",
+        "ciri ciri kalimat tindakan",
+        "contoh kalimat label tindakan",
+        "kalimat seperti apa yang diklasifikasikan tindakan",
+        "tindakan dipetakan menjadi node apa",
+        "process node berasal dari label tindakan",
+        "kenapa kalimat imperatif masuk tindakan",
+        "bagaimana mengenali kalimat tindakan",
+        "arti label tindakan dalam dataset sop",
+        "peran kategori tindakan pada flowchart",
+        "aktivitas kerja masuk kategori tindakan",
+        "kata kerja perintah termasuk tindakan",
+        "simbol flowchart untuk label tindakan",
+        "contoh aksi operasional label tindakan",
+        "definisi kelas tindakan",
+        "penjelasan lengkap label tindakan",
+        "apa fungsi kategori tindakan",
+        "kapan kalimat diberi label tindakan"
+      ],
+      "responses": [
+        "Label 'Tindakan' adalah kalimat aktivitas atau langkah operasional yang harus dikerjakan (contoh: 'Siapkan mortir dan stamper', 'Catat hasil pengukuran'). Pada flowchart, Tindakan digambarkan sebagai Process Node persegi panjang [Teks].",
+        "Ciri utama kalimat Tindakan adalah penggunaan kata kerja imperatif (Siapkan, Timbang, Buka, Periksa, Simpan, Kirim) tanpa syarat percabangan.",
+        "Dalam klasifikasi 3 kelas SOP, Tindakan menjadi tulang punggung alur proses utama dari Start menuju End."
+      ]
+    },
+    {
+      "tag": "label_kondisi",
+      "patterns": [
+        "apa itu label kondisi",
+        "jelaskan kategori kondisi",
+        "pengertian kelas kondisi pada nlp",
+        "ciri ciri kalimat kondisi",
+        "contoh kalimat label kondisi",
+        "kalimat seperti apa yang termasuk kondisi",
+        "kondisi menjadi node keputusan atau decision",
+        "decision node berasal dari kategori kondisi",
+        "percabangan jika dan apabila masuk kondisi",
+        "kenapa kata jika dilindungi saat stopword",
+        "arti label kondisi dalam dataset sop",
+        "syarat dan percabangan termasuk kelas kondisi",
+        "simbol belah ketupat untuk label kondisi",
+        "bagaimana cabang ya dan tidak pada kondisi",
+        "definisi kelas kondisi",
+        "penjelasan lengkap label kondisi",
+        "apa fungsi kategori kondisi",
+        "kapan kalimat diberi label kondisi",
+        "bagaimana sistem mendeteksi kondisi",
+        "contoh kalimat syarat apabila dan bila"
+      ],
+      "responses": [
+        "Label 'Kondisi' adalah kalimat yang mengandung syarat atau pengambilan keputusan, umumnya ditandai kata 'jika', 'apabila', 'bila', atau 'kalau'. Pada flowchart, Kondisi menjadi Decision Node belah ketupat {Pertanyaan?} dengan minimal dua cabang (Ya / Tidak).",
+        "Secara teknis NLP, kata kunci logika seperti 'jika', 'apabila', 'tidak', dan 'belum' dilindungi dari stopword removal Sastrawi agar klasifikasi kelas Kondisi sangat akurat.",
+        "Contoh kalimat Kondisi: 'Jika dokumen belum lengkap, kembalikan formulir kepada pemohon.' Setiap node Kondisi wajib memiliki minimal dua cabang berlabel unik."
+      ]
+    },
+    {
+      "tag": "label_informasi",
+      "patterns": [
+        "apa itu label informasi",
+        "jelaskan kategori informasi",
+        "pengertian kelas informasi pada nlp",
+        "ciri ciri kalimat informasi",
+        "contoh kalimat label informasi",
+        "kalimat seperti apa yang masuk informasi",
+        "bagaimana penanganan kalimat informasi",
+        "apakah label informasi jadi node proses",
+        "catatan informasi masuk ke info_notes",
+        "arti label informasi dalam dataset sop",
+        "ketentuan umum dan batasan termasuk informasi",
+        "kenapa informasi dipisah dari alur proses",
+        "definisi kelas informasi",
+        "penjelasan lengkap label informasi",
+        "apa fungsi kategori informasi",
+        "kapan kalimat diberi label informasi",
+        "contoh kalimat deskriptif kelas informasi",
+        "metadata info notes berasal dari informasi",
+        "bagaimana logical parser mengolah informasi",
+        "suhu ruangan dan jam operasional masuk informasi"
+      ],
+      "responses": [
+        "Label 'Informasi' mencakup kalimat deskriptif, ketentuan umum, atau batasan yang bukan aksi prosedural (contoh: 'Suhu penyimpanan maksimal 15 derajat celcius' atau 'Jam operasional pukul 08.00-16.00').",
+        "Logical Parser memisahkan kalimat Informasi ke bagian metadata `info_notes` pada JSON IR agar tidak mengacaukan alur langkah kerja pada flowchart.",
+        "Dengan memisahkan kategori Informasi, diagram flowchart tetap ringkas dan terfokus pada alur proses serta keputusan, sementara informasi penting tetap terdokumentasi."
+      ]
+    },
+    {
+      "tag": "arsitektur_nlp_llm",
+      "patterns": [
+        "bagaimana arsitektur backend sistem ini",
+        "model nlp apa saja yang digunakan",
+        "kenapa nlp dan llm harus dipisah",
+        "apa peran indobert di proyek ini",
+        "apa peran svm dan tfidf di nlp engine",
+        "apa tugas ollama llama 3.1",
+        "apa fungsi logical parser dan json ir",
+        "teknologi backend yang dipakai apa saja",
+        "kenapa tidak pakai mt5 langsung ke mermaid",
+        "preprocessing sastrawi melakukan tahap apa saja",
+        "jelaskan pipeline dari teks sampai flowchart",
+        "mengapa pakai intermediate representation json",
+        "apa itu fastapi dan uvicorn di proyek ini",
+        "perbedaan peran indobert dengan llama 3.1",
+        "metode klasifikasi apa yang dievaluasi",
+        "jelaskan tahap stemming sastrawi",
+        "bagaimana cara kerja arsitektur hibrida nlp llm",
+        "apa kegunaan graph validator pada ir",
+        "komponen modul backend terdiri dari apa saja",
+        "alasan ilmiah menggabungkan nlp dan llm"
+      ],
+      "responses": [
+        "Pipeline arsitektur memisahkan tanggung jawab secara modular: (1) Preprocessing Sastrawi, (2) Klasifikasi NLP 3 kelas (IndoBERT fine-tuned / TF-IDF+SVM), (3) Logical Parser menjadi Draft JSON IR, (4) LLM Ollama Llama 3.1 untuk penyusunan konteks terstruktur, (5) Graph Validator, dan (6) Mermaid Generator.",
+        "NLP dan LLM dipisah agar klasifikasi kalimat dapat dievaluasi secara akademik (Accuracy, Precision, Recall, F1), sementara LLM fokus membangun struktur logika dalam format JSON yang tervalidasi.",
+        "Pendekatan hibrida ini mengatasi kegagalan eksperimen seq2seq mT5-small langsung ke Mermaid yang sebelumnya menghasilkan sintaks rusak."
+      ]
+    },
+    {
+      "tag": "sintaks_mermaid",
+      "patterns": [
+        "apa itu mermaid js",
+        "bagaimana sintaks mermaid untuk flowchart",
+        "bentuk node start dan end di mermaid",
+        "simbol node proses dan decision di mermaid",
+        "cara menulis panah bercabang di mermaid",
+        "apa bedanya flowchart td dan flowchart lr",
+        "contoh kode mermaid yang valid",
+        "bagaimana cara ekspor diagram ke svg atau png",
+        "apa fungsi mermaid sanitizer",
+        "kenapa karakter khusus bikin mermaid error",
+        "format kode mermaid untuk label panah ya tidak",
+        "cara unduh file mmd dan gambar flowchart",
+        "aturan penamaan id node di mermaid",
+        "bagaimana merender kode mermaid di browser",
+        "bentuk stadium dan belah ketupat di mermaid",
+        "ekspor flowchart bisa ke format apa saja",
+        "cara edit kode mermaid secara langsung",
+        "sintaks panah loop kembali di mermaid",
+        "bagaimana validasi sintaks mermaid dilakukan",
+        "penjelasan arah diagram top down dan left right"
+      ],
+      "responses": [
+        "Mermaid.js merender diagram dari sintaks teks: Start/End memakai stadium `start([Mulai])`, Process memakai kotak `step_1[Aksi]`, Decision memakai belah ketupat `dec_1{Sesuai?}`, dan cabang memakai `dec_1 -->|Ya| step_2`.",
+        "`flowchart TD` menggambar alur dari atas ke bawah (Top-Down), sedangkan `flowchart LR` dari kiri ke kanan (Left-Right). Diagram dapat diekspor sebagai SVG, PNG, file `.mmd`, atau JSON IR.",
+        "Mermaid Sanitizer memastikan ID node alfanumerik tanpa spasi dan meng-escape karakter khusus pada label agar tidak pernah memicu Mermaid syntax error di browser."
+      ]
+    },
+    {
+      "tag": "troubleshooting",
+      "patterns": [
+        "kenapa muncul error koneksi ollama terputus",
+        "ollama tidak berjalan harus bagaimana",
+        "error model llama 3.1 tidak tersedia",
+        "muncul error 503 ollama unavailable",
+        "muncul error 422 sop kosong",
+        "error input tidak valid saat submit",
+        "kenapa keluar error kondisi tanpa cabang",
+        "bagaimana mengatasi proses tanpa tujuan akhir",
+        "error dead end atau dangling process node",
+        "error json tidak valid dari llm",
+        "server backend fastapi gagal terhubung",
+        "cara memperbaiki error saat generate diagram",
+        "mengapa muncul error model not available",
+        "solusi ketika ollama timeout",
+        "cara cek health status backend dan ollama",
+        "diagram gagal dirender di layar",
+        "mengatasi mermaid syntax error",
+        "kenapa retry llm gagal terus",
+        "api localhost 8000 tidak merespons",
+        "daftar kode error dan solusinya"
+      ],
+      "responses": [
+        "Jika muncul error 503 (Ollama terputus / model hilang): pastikan aplikasi Ollama berjalan di `http://127.0.0.1:11434` dan jalankan `ollama pull llama3.1` di terminal.",
+        "Jika muncul error 422 (SOP kosong / tidak valid): pastikan teks berisi kalimat prosedur bermakna. Untuk pelanggaran graf (kondisi tanpa cabang / proses buntu), sistem menjalankan validasi & retry otomatis atau melaporkan ID node terkait.",
+        "Pastikan backend FastAPI aktif (`uvicorn app.main:app --app-dir backend --reload`) dan periksa status model pada endpoint `GET /api/v1/health`."
+      ]
+    },
+    {
+      "tag": "terima_kasih",
+      "patterns": [
+        "terima kasih",
+        "terima kasih banyak",
+        "makasih ya",
+        "makasih banyak",
+        "thanks",
+        "thank you",
+        "thx",
+        "oke terima kasih",
+        "baik terima kasih bantuannya",
+        "siap makasih",
+        "oke paham sekarang",
+        "sudah jelas makasih",
+        "mantap terima kasih",
+        "sampai jumpa",
+        "dadah",
+        "bye",
+        "selamat tinggal",
+        "cukup sekian terima kasih",
+        "selesai makasih bot",
+        "terima kasih asisten"
+      ],
+      "responses": [
+        "Sama-sama! Senang bisa membantu. Silakan kembali kapan saja jika ada pertanyaan lain tentang SOP-to-Flowchart Transpiler.",
+        "Terima kasih kembali! Semoga proyek dan tugas NLP Anda berjalan lancar.",
+        "Siap, sampai jumpa! Sukses selalu untuk pengembangan aplikasinya."
+      ]
+    }
+  ]
+}

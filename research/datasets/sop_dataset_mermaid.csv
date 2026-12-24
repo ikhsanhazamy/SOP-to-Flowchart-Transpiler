@@ -1,0 +1,218 @@
+﻿input,output
+"Nyalakan timbangan digital. Periksa apakah angka menunjukkan nol. Jika tidak, lakukan kalibrasi. Jika ya, letakkan wadah. Masukkan serbuk sesuai berat yang ditentukan. Periksa berat serbuk. Jika sesuai, proses selesai. Jika tidak, lakukan penyesuaian dan periksa kembali.","flowchart TD
+A([Mulai]) --> B[Nyalakan timbangan digital]
+B --> C{Angka menunjukkan nol?}
+C -->|Tidak| D[Lakukan kalibrasi]
+D --> C
+C -->|Ya| E[Letakkan wadah]
+E --> F[Masukkan serbuk sesuai berat]
+F --> G[Periksa berat serbuk]
+G --> H{Berat sesuai?}
+H -->|Ya| I([Selesai])
+H -->|Tidak| J[Lakukan penyesuaian]
+J --> G"
+"Siapkan gelas ukur. Tuangkan air ke dalam gelas ukur. Periksa volume air. Jika volume belum sesuai, tambahkan air sedikit demi sedikit lalu periksa kembali. Jika volume sesuai, akhiri proses.","flowchart TD
+A([Mulai]) --> B[Siapkan gelas ukur]
+B --> C[Tuangkan air]
+C --> D[Periksa volume air]
+D --> E{Volume sesuai?}
+E -->|Tidak| F[Tambahkan air]
+F --> D
+E -->|Ya| G([Selesai])"
+"Ambil sampel. Periksa kondisi sampel. Jika sampel rusak, pisahkan sampel dan ambil sampel pengganti. Jika sampel baik, lanjutkan pemeriksaan. Akhiri proses.","flowchart TD
+A([Mulai]) --> B[Ambil sampel]
+B --> C[Periksa kondisi sampel]
+C --> D{Sampel baik?}
+D -->|Tidak| E[Pisahkan sampel]
+E --> F[Ambil sampel pengganti]
+F --> C
+D -->|Ya| G[Lanjutkan pemeriksaan]
+G --> H([Selesai])"
+"Siapkan alat pengaduk. Masukkan bahan ke wadah. Lakukan pengadukan. Periksa homogenitas campuran. Jika belum homogen, lanjutkan pengadukan dan periksa kembali. Jika sudah homogen, hentikan proses.","flowchart TD
+A([Mulai]) --> B[Siapkan alat pengaduk]
+B --> C[Masukkan bahan ke wadah]
+C --> D[Lakukan pengadukan]
+D --> E[Periksa homogenitas]
+E --> F{Campuran homogen?}
+F -->|Tidak| D
+F -->|Ya| G([Selesai])"
+"Periksa kemasan produk. Jika kemasan rusak, pisahkan produk untuk pemeriksaan. Jika kemasan baik, lakukan pelabelan. Simpan produk dan akhiri proses.","flowchart TD
+A([Mulai]) --> B[Periksa kemasan produk]
+B --> C{Kemasan baik?}
+C -->|Tidak| D[Pisahkan produk]
+D --> E[Pemeriksaan lanjutan]
+C -->|Ya| F[Lakukan pelabelan]
+F --> G[Simpan produk]
+E --> H([Selesai])
+G --> H"
+"Nyalakan mesin. Periksa indikator mesin. Jika indikator menunjukkan kesalahan, matikan mesin dan lakukan pemeriksaan teknis. Setelah pemeriksaan, nyalakan kembali mesin dan periksa indikator. Jika indikator normal, jalankan proses produksi.","flowchart TD
+A([Mulai]) --> B[Nyalakan mesin]
+B --> C[Periksa indikator mesin]
+C --> D{Indikator normal?}
+D -->|Tidak| E[Matikan mesin]
+E --> F[Lakukan pemeriksaan teknis]
+F --> B
+D -->|Ya| G[Jalankan proses produksi]
+G --> H([Selesai])"
+"Periksa formulir permohonan. Jika data tidak lengkap, kembalikan formulir kepada pemohon untuk dilengkapi. Setelah diperbaiki, periksa kembali formulir. Jika data lengkap, catat permohonan dan kirim ke petugas terkait.","flowchart TD
+A([Mulai]) --> B[Periksa formulir]
+B --> C{Data lengkap?}
+C -->|Tidak| D[Kembalikan formulir]
+D --> E[Pemohon melengkapi data]
+E --> B
+C -->|Ya| F[Catat permohonan]
+F --> G[Kirim ke petugas terkait]
+G --> H([Selesai])"
+"Terima dokumen. Periksa kelengkapan dokumen. Jika dokumen lengkap, verifikasi identitas. Jika dokumen tidak lengkap, minta pemohon melengkapi dokumen. Setelah lengkap, lakukan verifikasi identitas. Akhiri proses.","flowchart TD
+A([Mulai]) --> B[Terima dokumen]
+B --> C[Periksa kelengkapan dokumen]
+C --> D{Dokumen lengkap?}
+D -->|Tidak| E[Minta dokumen dilengkapi]
+E --> C
+D -->|Ya| F[Verifikasi identitas]
+F --> G([Selesai])"
+"Buka aplikasi. Masukkan nama pengguna dan kata sandi. Periksa kredensial. Jika kredensial benar, tampilkan halaman utama. Jika salah, tampilkan pesan kesalahan dan minta pengguna memasukkan ulang kredensial.","flowchart TD
+A([Mulai]) --> B[Buka aplikasi]
+B --> C[Masukkan nama pengguna dan kata sandi]
+C --> D[Periksa kredensial]
+D --> E{Kredensial benar?}
+E -->|Ya| F[Tampilkan halaman utama]
+E -->|Tidak| G[Tampilkan pesan kesalahan]
+G --> C
+F --> H([Selesai])"
+"Siapkan alat ukur. Pastikan alat bersih. Jika alat belum bersih, bersihkan alat lalu periksa kembali. Jika alat bersih, lakukan pengukuran. Catat hasil pengukuran dan akhiri proses.","flowchart TD
+A([Mulai]) --> B[Siapkan alat ukur]
+B --> C[Periksa kebersihan alat]
+C --> D{Alat bersih?}
+D -->|Tidak| E[Bersihkan alat]
+E --> C
+D -->|Ya| F[Lakukan pengukuran]
+F --> G[Catat hasil pengukuran]
+G --> H([Selesai])"
+"Terima barang dari pemasok. Cocokkan jumlah barang dengan dokumen. Jika jumlah tidak sesuai, buat laporan ketidaksesuaian. Jika jumlah sesuai, catat barang masuk dan simpan barang di gudang.","flowchart TD
+A([Mulai]) --> B[Terima barang]
+B --> C[Cocokkan jumlah dengan dokumen]
+C --> D{Jumlah sesuai?}
+D -->|Tidak| E[Buat laporan ketidaksesuaian]
+D -->|Ya| F[Catat barang masuk]
+F --> G[Simpan barang di gudang]
+E --> H([Selesai])
+G --> H"
+"Periksa suhu ruangan. Jika suhu berada dalam rentang yang ditentukan, catat suhu. Jika suhu di luar rentang, aktifkan pengatur suhu dan periksa kembali. Setelah suhu sesuai, catat suhu dan akhiri proses.","flowchart TD
+A([Mulai]) --> B[Periksa suhu ruangan]
+B --> C{Suhu dalam rentang?}
+C -->|Tidak| D[Aktifkan pengatur suhu]
+D --> B
+C -->|Ya| E[Catat suhu]
+E --> F([Selesai])"
+"Buat akun pengguna. Masukkan alamat email. Kirim kode verifikasi. Periksa apakah kode benar. Jika kode salah, kirim ulang kode dan minta pengguna memasukkan kode kembali. Jika benar, aktifkan akun.","flowchart TD
+A([Mulai]) --> B[Buat akun pengguna]
+B --> C[Masukkan alamat email]
+C --> D[Kirim kode verifikasi]
+D --> E[Periksa kode]
+E --> F{Kode benar?}
+F -->|Tidak| G[Kirim ulang kode]
+G --> E
+F -->|Ya| H[Aktifkan akun]
+H --> I([Selesai])"
+"Siapkan larutan sesuai instruksi yang telah disetujui. Periksa label bahan. Jika label tidak sesuai, hentikan proses dan laporkan kepada penanggung jawab. Jika label sesuai, lanjutkan pencatatan dan akhiri proses.","flowchart TD
+A([Mulai]) --> B[Siapkan larutan sesuai instruksi disetujui]
+B --> C[Periksa label bahan]
+C --> D{Label sesuai?}
+D -->|Tidak| E[Hentikan proses]
+E --> F[Laporkan kepada penanggung jawab]
+D -->|Ya| G[Lanjutkan pencatatan]
+F --> H([Selesai])
+G --> H"
+"Terima permintaan layanan. Periksa ketersediaan petugas. Jika petugas tersedia, tetapkan jadwal layanan dan kirim konfirmasi. Jika tidak tersedia, tawarkan jadwal alternatif dan periksa kembali ketersediaan.","flowchart TD
+A([Mulai]) --> B[Terima permintaan layanan]
+B --> C[Periksa ketersediaan petugas]
+C --> D{Petugas tersedia?}
+D -->|Tidak| E[Tawarkan jadwal alternatif]
+E --> C
+D -->|Ya| F[Tetapkan jadwal]
+F --> G[Kirim konfirmasi]
+G --> H([Selesai])"
+"Periksa hasil inspeksi. Jika ditemukan ketidaksesuaian, catat temuan dan buat tindakan korektif. Setelah tindakan dilakukan, inspeksi ulang. Jika tidak ditemukan ketidaksesuaian, tutup inspeksi.","flowchart TD
+A([Mulai]) --> B[Periksa hasil inspeksi]
+B --> C{Ada ketidaksesuaian?}
+C -->|Ya| D[Catat temuan]
+D --> E[Buat tindakan korektif]
+E --> F[Inspeksi ulang]
+F --> B
+C -->|Tidak| G[Tutup inspeksi]
+G --> H([Selesai])"
+"Masukkan nomor pesanan. Cari data pesanan. Jika pesanan ditemukan, tampilkan detail pesanan. Jika tidak ditemukan, tampilkan pemberitahuan dan minta pengguna memeriksa nomor pesanan.","flowchart TD
+A([Mulai]) --> B[Masukkan nomor pesanan]
+B --> C[Cari data pesanan]
+C --> D{Pesanan ditemukan?}
+D -->|Ya| E[Tampilkan detail pesanan]
+D -->|Tidak| F[Tampilkan pemberitahuan]
+F --> B
+E --> G([Selesai])"
+"Periksa koneksi jaringan. Jika koneksi aktif, buka layanan. Jika koneksi tidak aktif, periksa kabel dan router. Setelah perbaikan, periksa kembali koneksi.","flowchart TD
+A([Mulai]) --> B[Periksa koneksi jaringan]
+B --> C{Koneksi aktif?}
+C -->|Tidak| D[Periksa kabel dan router]
+D --> B
+C -->|Ya| E[Buka layanan]
+E --> F([Selesai])"
+"Terima berkas. Periksa format berkas. Jika format didukung, simpan berkas. Jika format tidak didukung, beri tahu pengguna dan minta berkas dengan format yang benar.","flowchart TD
+A([Mulai]) --> B[Terima berkas]
+B --> C[Periksa format berkas]
+C --> D{Format didukung?}
+D -->|Ya| E[Simpan berkas]
+D -->|Tidak| F[Beri tahu pengguna]
+F --> B
+E --> G([Selesai])"
+"Lakukan pemeriksaan awal perangkat. Jika perangkat berfungsi normal, catat status perangkat. Jika tidak normal, beri label perangkat dan kirim ke teknisi. Akhiri proses.","flowchart TD
+A([Mulai]) --> B[Pemeriksaan awal perangkat]
+B --> C{Perangkat normal?}
+C -->|Ya| D[Catat status perangkat]
+C -->|Tidak| E[Beri label perangkat]
+E --> F[Kirim ke teknisi]
+D --> G([Selesai])
+F --> G"
+"Buka pintu ruang penyimpanan. Periksa identitas petugas. Jika identitas valid, catat waktu masuk dan izinkan akses. Jika tidak valid, tolak akses dan laporkan kepada pengawas.","flowchart TD
+A([Mulai]) --> B[Buka pintu ruang penyimpanan]
+B --> C[Periksa identitas petugas]
+C --> D{Identitas valid?}
+D -->|Ya| E[Catat waktu masuk]
+E --> F[Izinkan akses]
+D -->|Tidak| G[Tolak akses]
+G --> H[Laporkan kepada pengawas]
+F --> I([Selesai])
+H --> I"
+"Periksa baterai perangkat. Jika daya cukup, nyalakan perangkat. Jika daya tidak cukup, isi daya dan periksa kembali. Setelah perangkat menyala, jalankan pemeriksaan fungsi.","flowchart TD
+A([Mulai]) --> B[Periksa baterai perangkat]
+B --> C{Daya cukup?}
+C -->|Tidak| D[Isi daya]
+D --> B
+C -->|Ya| E[Nyalakan perangkat]
+E --> F[Jalankan pemeriksaan fungsi]
+F --> G([Selesai])"
+"Masukkan data pelanggan. Periksa kelengkapan data. Jika data lengkap, simpan data. Jika belum lengkap, minta pelanggan melengkapi data dan periksa kembali.","flowchart TD
+A([Mulai]) --> B[Masukkan data pelanggan]
+B --> C[Periksa kelengkapan data]
+C --> D{Data lengkap?}
+D -->|Tidak| E[Minta data dilengkapi]
+E --> C
+C -->|Ya| F[Simpan data]
+F --> G([Selesai])"
+"Siapkan dokumen laporan. Periksa isi laporan. Jika laporan sudah benar, kirim kepada atasan. Jika belum benar, lakukan revisi dan periksa kembali.","flowchart TD
+A([Mulai]) --> B[Siapkan dokumen laporan]
+B --> C[Periksa isi laporan]
+C --> D{Laporan benar?}
+D -->|Tidak| E[Lakukan revisi]
+E --> C
+D -->|Ya| F[Kirim kepada atasan]
+F --> G([Selesai])"
+"Terima tiket bantuan. Klasifikasikan tingkat prioritas. Jika prioritas tinggi, teruskan ke tim utama. Jika prioritas rendah, masukkan ke antrean reguler. Catat penanganan tiket.","flowchart TD
+A([Mulai]) --> B[Terima tiket bantuan]
+B --> C[Klasifikasikan prioritas]
+C --> D{Prioritas tinggi?}
+D -->|Ya| E[Teruskan ke tim utama]
+D -->|Tidak| F[Masukkan ke antrean reguler]
+E --> G[Catat penanganan tiket]
+F --> G
+G --> H([Selesai])"

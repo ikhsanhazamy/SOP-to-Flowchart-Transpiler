@@ -1,0 +1,46 @@
+{
+  "fetched_at_utc": "2026-12-23T08:20:42.692190+00:00",
+  "policy": "Genuine public secondary datasets downloaded verbatim from Hugging Face (no synthetic modification).",
+  "datasets": [
+    {
+      "id": "ghaniashafiqa/Dataset_Prosedur_Akademik",
+      "url": "https://huggingface.co/datasets/ghaniashafiqa/Dataset_Prosedur_Akademik",
+      "language": "Indonesian (id)",
+      "type": "Secondary Public Dataset — Indonesian Academic Procedures / SOP",
+      "local_files": [
+        "data/external/hf_prosedur_akademik_id.csv",
+        "data/external/hf_prosedur_akademik_id.json"
+      ],
+      "records_downloaded": 178,
+      "total_records_on_hub": 178,
+      "splits": {
+        "train": 124,
+        "validation": 18,
+        "test": 36
+      }
+    },
+    {
+      "id": "ColosseumofRome/wiki_lingua",
+      "config": "indonesian",
+      "url": "https://huggingface.co/datasets/ColosseumofRome/wiki_lingua",
+      "language": "Indonesian (id)",
+      "type": "Secondary Public Dataset — WikiHow Indonesian Procedural Guides (Ladhak et al., EMNLP 2020)",
+      "local_files": [
+        "data/external/hf_wikilingua_id_300.json"
+      ],
+      "records_downloaded": 300,
+      "total_records_on_hub": 16308
+    },
+    {
+      "id": "RonnieAllen/mermaid-flowchart-dataset",
+      "url": "https://huggingface.co/datasets/RonnieAllen/mermaid-flowchart-dataset",
+      "language": "English (en) / Mermaid.js",
+      "type": "Secondary Public Dataset — Natural Language to Mermaid Flowchart Pairs",
+      "local_files": [
+        "data/external/hf_mermaid_flowchart_dataset.jsonl"
+      ],
+      "records_downloaded": 196,
+      "total_records_on_hub": 196
+    }
+  ]
+}

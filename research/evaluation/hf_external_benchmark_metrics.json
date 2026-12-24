@@ -1,0 +1,63 @@
+{
+  "nlp_model": "tfidf-word-char-linear-svm-sastrawi",
+  "evaluation_note": "Evaluasi generalisasi zero-shot pada dataset sekunder publik ASLI dari Hugging Face (tanpa modifikasi teks dan tanpa kebocoran data latih).",
+  "datasets": {
+    "ghaniashafiqa/Dataset_Prosedur_Akademik": {
+      "total_records": 178,
+      "evaluated_records": 178,
+      "skipped_short_records": 0,
+      "graph_valid_count": 178,
+      "graph_valid_rate": 1.0,
+      "mermaid_valid_count": 178,
+      "mermaid_valid_rate": 1.0,
+      "records_with_decision_nodes": 88,
+      "total_sentences_classified": 499,
+      "label_distribution": {
+        "Tindakan": 265,
+        "Kondisi": 109,
+        "Informasi": 125
+      },
+      "avg_nodes_per_flowchart": 4.69,
+      "avg_edges_per_flowchart": 4.3,
+      "latency_ms": {
+        "mean": 80.02,
+        "median": 27.01,
+        "max": 692.61
+      },
+      "error_count": 0,
+      "sample_errors": []
+    },
+    "ColosseumofRome/wiki_lingua (indonesian, 300)": {
+      "total_records": 300,
+      "evaluated_records": 300,
+      "skipped_short_records": 0,
+      "graph_valid_count": 300,
+      "graph_valid_rate": 1.0,
+      "mermaid_valid_count": 300,
+      "mermaid_valid_rate": 1.0,
+      "records_with_decision_nodes": 100,
+      "total_sentences_classified": 1566,
+      "label_distribution": {
+        "Tindakan": 1301,
+        "Kondisi": 138,
+        "Informasi": 127
+      },
+      "avg_nodes_per_flowchart": 6.96,
+      "avg_edges_per_flowchart": 6.41,
+      "latency_ms": {
+        "mean": 147.57,
+        "median": 99.69,
+        "max": 1804.37
+      },
+      "error_count": 0,
+      "sample_errors": []
+    },
+    "RonnieAllen/mermaid-flowchart-dataset": {
+      "total_diagrams": 196,
+      "validator_accepted_count": 196,
+      "validator_accepted_rate": 1.0,
+      "avg_nodes": 9.11,
+      "avg_edges": 9.42
+    }
+  }
+}

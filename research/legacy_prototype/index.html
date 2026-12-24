@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transpiler SOP ke Flowchart AI</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; margin: 0; padding: 20px; color: #333; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .container { display: flex; gap: 20px; max-width: 1200px; margin: 0 auto; align-items: stretch; }
+        .panel { flex: 1; background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        h2 { font-size: 1.2rem; margin-top: 0; margin-bottom: 15px; color: #2c3e50; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; }
+        textarea { width: 100%; flex-grow: 1; min-height: 250px; padding: 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14.5px; line-height: 1.5; resize: vertical; box-sizing: border-box; margin-bottom: 15px; }
+        textarea:focus { outline: none; border-color: #3498db; box-shadow: 0 0 0 3px rgba(52,152,219,0.2); }
+        button { background-color: #3498db; color: white; border: none; padding: 14px 20px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: background-color 0.2s; }
+        button:hover { background-color: #2980b9; }
+        button:disabled { background-color: #95a5a6; cursor: wait; }
+        #output-container { flex-grow: 1; border: 2px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; display: flex; justify-content: center; align-items: center; padding: 20px; overflow: auto; min-height: 250px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>⚙️ Transpiler SOP ke Visualisasi Logika</h1>
+    <p>Ubah teks prosedur menjadi flowchart terstruktur menggunakan AI Lokal (Ollama)</p>
+</div>
+
+<div class="container">
+    <!-- Panel Kiri: Input -->
+    <div class="panel">
+        <h2>📝 Input Teks Prosedur</h2>
+        <textarea id="sopText" placeholder="Tempelkan teks prosedur operasional di sini...&#10;&#10;Contoh: Siapkan mortir dan stamper. Masukkan zat aktif dalam jumlah terkecil ke dalam mortir..."></textarea>
+        <button id="btnGenerate" onclick="generateDiagram()">Ekstrak Logika & Gambar Flowchart</button>
+    </div>
+
+    <!-- Panel Kanan: Output -->
+    <div class="panel">
+        <h2>📊 Hasil Visualisasi Mermaid.js</h2>
+        <div id="output-container">
+            <span style="color: #94a3b8;">Diagram akan ditampilkan di sini...</span>
+        </div>
+    </div>
+</div>
+
+<!-- Muat Pustaka Mermaid.js dari CDN -->
+<script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+
+    window.generateDiagram = async function() {
+        const textInput = document.getElementById('sopText').value;
+        const outputDiv = document.getElementById('output-container');
+        const btn = document.getElementById('btnGenerate');
+
+        if (!textInput.trim()) {
+            alert("Silakan masukkan teks prosedur terlebih dahulu.");
+            return;
+        }
+
+        // Tampilan proses pemuatan
+        btn.disabled = true;
+        btn.innerText = "⏳ Memproses dengan LLM...";
+        outputDiv.innerHTML = "<span style='color: #3498db; font-weight: 500;'>Mengirim instruksi ke NPU lokal & menyusun sintaks...</span>";
+
+        try {
+            // Memanggil API lokal FastAPI
+            const response = await fetch('http://127.0.0.1:8000/api/transpile', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: textInput })
+            });
+
+            if (!response.ok) throw new Error("Gagal terhubung ke Backend API (Pastikan Uvicorn berjalan).");
+
+            const data = await response.json();
+            const syntax = data.mermaid_syntax;
+            
+            console.log("Sintaks Mermaid dari AI:\n", syntax); // Cek log di browser inspector jika penasaran
+
+            // Render sintaks menjadi grafik SVG
+            const { svg } = await mermaid.render('mermaid-graph', syntax);
+            outputDiv.innerHTML = svg;
+
+        } catch (error) {
+            console.error("Error:", error);
+            outputDiv.innerHTML = `<span style='color: #e74c3c;'><strong>Gagal merender diagram:</strong><br><br>${error.message}</span>`;
+        } finally {
+            // Kembalikan tombol ke keadaan semula
+            btn.disabled = false;
+            btn.innerText = "Ekstrak Logika & Gambar Flowchart";
+        }
+    };
+</script>
+
+</body>
+</html>
